@@ -28,10 +28,10 @@ jobs:
           X_DOCKER_TAG: ${{ env.DOCKER_TAG }}
 
       - name: Build
-        run: docker-compose -f infrastructure/docker-compose.build.yml build
+        run: docker compose -f infrastructure/docker-compose.build.yml build
     
       - name: Shut down
-        run: docker-compose -f infrastructure/docker-compose.build.yml down || true
+        run: docker compose -f infrastructure/docker-compose.build.yml down || true
 
   # Deploy test (https://maps.noi.testingmachine.eu) to the Scaleway bucket it.bz.noi.maps.test (project Digital,
   # noi-techpark/infrastructure), served at http://it.bz.noi.maps.test.s3-website.fr-par.scw.cloud
